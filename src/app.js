@@ -10,7 +10,7 @@ const app = express();
 
 
 const corsOptions = {
-  origin: process.env.FRONTEND_URL, // Your frontend's origin
+  origin: process.env.VITE_FRONTEND_URL, // Your frontend's origin
   credentials: true, // Allow cookies and credentials
 };
 
