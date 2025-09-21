@@ -31,7 +31,12 @@ async function registerController(req, res) {
             id: user._id,
         }, process.env.JWT_SECRET_KEY);
 
-        res.cookie("token", token);
+        res.cookie('token', token, {
+    httpOnly: true,
+    secure: true,           // 👈 MUST be true for HTTPS (Render/Netlify)
+    sameSite: 'none',       // 👈 MUST be 'none' for cross-domain cookies
+    maxAge: 24 * 60 * 60 * 1000 // 1 day
+});
 
         res.status(201).json({
             msg: "User registered Successfully",
@@ -72,7 +77,12 @@ async function loginController(req, res) {
 
         const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET_KEY);
 
-        res.cookie("token", token);
+        res.cookie('token', token, {
+    httpOnly: true,
+    secure: true,           // 👈 MUST be true for HTTPS (Render/Netlify)
+    sameSite: 'none',       // 👈 MUST be 'none' for cross-domain cookies
+    maxAge: 24 * 60 * 60 * 1000 // 1 day
+});
 
         res.status(201).json({
             msg: "User LoggedIn Successfully",
